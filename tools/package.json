@@ -1,0 +1,10 @@
+{
+  "name": "profile-assets",
+  "private": true,
+  "type": "module",
+  "description": "Builds the SVGs in ../assets. Run: npm install && node build-assets.mjs",
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.2.0",
+    "subset-font": "^2.4.0"
+  }
+}

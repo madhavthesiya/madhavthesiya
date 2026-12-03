@@ -1,96 +1,72 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img alt="Madhav Thesiya: Systems, Backend, Quant / Low-Latency, and Applied AI" src="assets/hero-light.svg" width="100%">
+  <img alt="Madhav Thesiya — systems, backend and applied AI" src="assets/hero-light.svg" width="100%">
 </picture>
 
-<p align="center">
-  <a href="https://drive.google.com/file/d/1mKPEDM6XPiRPFPnKwPCZdZzkkjHU4xbu/view?usp=sharing"><b>Résumé</b></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/madhavthesiya">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="mailto:madhavthesiya07@gmail.com">Email</a> &nbsp;·&nbsp;
-  <a href="https://codeforces.com/profile/madhavthesiya">Codeforces</a> &nbsp;·&nbsp;
-  <a href="https://leetcode.com/u/madhavthesiya/">LeetCode</a> &nbsp;·&nbsp;
-  <a href="https://www.codechef.com/users/madhav_thesiya">CodeChef</a>
-</p>
+I'm a pre-final-year B.Tech ICT student at Dhirubhai Ambani University (formerly DA-IICT). I build backend and systems software, measure it, and write down where it loses. I'm looking for **Summer 2027 internships** in backend, systems, quant/low-latency and applied-AI engineering.
 
-Building storage engines, fault-tolerant networking, transactionally sound backends, and retrieval-grounded AI systems.
+Read my [résumé](https://drive.google.com/file/d/1mKPEDM6XPiRPFPnKwPCZdZzkkjHU4xbu/view?usp=sharing), connect on [LinkedIn](https://www.linkedin.com/in/madhavthesiya), or [email me](mailto:madhavthesiya07@gmail.com).
 
-## Featured Work
+### <picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img alt="" src="assets/rule-light.svg" width="100%"></picture><br>Selected work
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-kosh-dark.svg"><img alt="Kosh" src="assets/title-kosh-light.svg" width="440"></picture>
+
+<sub>C++17, epoll, lock-free rings. Solo project, released.</sub><br>
+A Redis-compatible server I wrote from scratch, one event loop per core: **694k pipelined GET/s on 4 cores, 1.4× Redis 8 with I/O threads**. I also wrote its load tester. When I froze Redis for one second, memtier, a popular tool, said the slowest 1% of requests took 1.43 ms or more. Mine said 713 ms or more, and the arithmetic says 700. [Code](https://github.com/madhavthesiya/kosh) and [how it was measured](https://github.com/madhavthesiya/kosh/blob/main/bench/results/open-loop/README.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/icon-kosh-dark.svg">
-  <img align="left" width="60" height="52" alt="" src="assets/icon-kosh-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stall-dark.svg">
+  <img alt="Chart: Redis frozen for one second during a load test. kosh-loadgen, which I wrote, measured 713 ms at the 99th percentile, within 2% of the theoretical 700 ms; memtier, a popular tool, reported 1.43 ms for the same freeze." src="assets/stall-light.svg" width="100%">
 </picture>
 
-**[Kosh](https://github.com/madhavthesiya/kosh)** &nbsp;<sub>C++17 · Storage engine · Individual</sub>  
-Shard-per-core RESP2/RESP3 in-memory engine (formerly Mini-Redis) with `epoll`, AOF persistence, and SIEVE/LRU eviction: **694k pipelined GET/s** (4 threads, WSL2; 1.4× Redis 8), **113 B/key**; *LoadLab planned*.
-<br clear="left">
+> **Where it loses:** four separate Redis processes still beat it at 4 and 8 cores.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-sevak-dark.svg"><img alt="SEVAK" src="assets/title-sevak-light.svg" width="440"></picture>
+
+<sub>Java, Spring Boot, PostgreSQL, React. Solo project, live.</sub><br>
+A home-services marketplace where the database enforces the rules: an exclusion constraint refused **216 double-booking attempts** in a 50-user load test, and on **1M bookings** the home page query fell from **2,334 to 8 ms**. [Code](https://github.com/madhavthesiya/sevak) and [live demo](https://sevak-tau.vercel.app)
+
+> **Where it loses:** row-level security adds 0.3–0.8 ms to every private page.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-aura-dark.svg"><img alt="AURA" src="assets/title-aura-light.svg" width="440"></picture>
+
+<sub>Python, LangGraph, PostgreSQL, Qdrant. Team of 10, in use at DAU.</sub><br>
+The university's official AI assistant, used by 2,000+ students. I wrote the structured planner that cut each public request from **7 LLM calls to 2**, and the evaluation harness behind a retrieval fix that moved the right chunk from outside the top 30 to **rank 6**. [Repository](https://github.com/Aura-DAU/aura)
+
+> **Still open:** retrieval misses some answers, and finding out why is my current work.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-rft-dark.svg"><img alt="Resumable File Transfer" src="assets/title-rft-light.svg" width="440"></picture>
+
+<sub>C11, POSIX sockets, epoll. Team project, complete.</sub><br>
+File transfer that survives broken connections, tested across three physical machines: resuming from checkpoints cut redundant traffic under faults **20×**, with **zero CRC mismatches in 2.9M transfers**. [Code and findings](https://github.com/madhavthesiya/resumable-file-transfer)
+
+> **Where the measurements lied:** testing on one machine over loopback overstated one optimisation 2.6× and understated another 3.1×.
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img alt="" src="assets/rule-light.svg" width="100%"></picture><br>Also built, and what's next
+
+- **[DAU Programming Club Platform](https://github.com/ProgrammingClub-DAU/website)**: practice and leaderboards for 140+ students; I led a team of 6. First sync cut from 5.3 s to 0.39 s.
+- **[ShunyaLink](https://github.com/madhavthesiya/shunyalink)**: link platform, built solo; Redis caching cut p95 from 90 to 35 ms at 566 req/s.
+- **[Adamant](https://github.com/vaishcodescape/adamant)**: team-built agent that repairs failing CI; I built the checks that stop it faking a green build.
+- **[ThreatLens](https://github.com/Shane07p/ThreatLens)**, in progress with a team: GraphRAG for threat intelligence; retrieval and evaluation under way.
+- **HFT trading engine**, planned: C++ order matching, market data and latency measurement.
+- **Also planned:** LoadLab for Kosh, a security-focused ShunyaLink, DPO/LoRA research for AURA.
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset="assets/rule-dark.svg"><img alt="" src="assets/rule-light.svg" width="100%"></picture><br>Contests and clubs
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/icon-sevak-dark.svg">
-  <img align="left" width="60" height="52" alt="" src="assets/icon-sevak-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contests-dark.svg">
+  <img alt="Codeforces Expert, max rating 1709. LeetCode Knight, max rating 2041. CodeChef 4-star, max rating 1826. ICPC India 2026 online preliminary, rank 562 of 4,055 teams." src="assets/contests-light.svg" width="100%">
 </picture>
 
-**[SEVAK](https://github.com/madhavthesiya/sevak)** · [Live demo](https://sevak-tau.vercel.app) &nbsp;<sub>Java · Spring Boot · PostgreSQL · React · Individual</sub>  
-Marketplace enforcing PostgreSQL invariants via GiST constraints (**216 clashes** refused), advisory locks, and 16-table RLS; materialized views cut home queries **2,334 → 8 ms** on **1M bookings** (271 tests).
-<br clear="left">
+Top 750 in India on [Codeforces](https://codeforces.com/profile/madhavthesiya), top 1.9% on [LeetCode](https://leetcode.com/u/madhavthesiya/), 4 stars on [CodeChef](https://www.codechef.com/users/madhav_thesiya), and 2,000+ problems solved. Associate core member of the **Programming Club** (10 contests co-organised) and founding core member of the **Quant Club** at DAU.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/icon-rft-dark.svg">
-  <img align="left" width="60" height="52" alt="" src="assets/icon-rft-light.svg">
-</picture>
-
-**[Resumable File Transfer](https://github.com/madhavthesiya/resumable-file-transfer)** &nbsp;<sub>C11 · POSIX · epoll · Team</sub>  
-Fault-tolerant TCP file distribution across three physical machines with atomic checkpoints and parallel streams. Cut fault traffic **20×**, scaled **5.33×**, and verified **2.93M+ CRC receipts with zero mismatches** across **392 runs**.
-<br clear="left">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/icon-aura-dark.svg">
-  <img align="left" width="60" height="52" alt="" src="assets/icon-aura-light.svg">
-</picture>
-
-**[AURA](https://github.com/Aura-DAU/aura)** &nbsp;<sub>Python · LangGraph · Groq · PostgreSQL · Qdrant · Team</sub>  
-University AI assistant serving **2,000+ students** via a **13-node** LangGraph RAG pipeline, **12-role** RBAC, and hybrid dense/BM25 retrieval (**7 → 2 LLM calls**). *Ongoing:* retrieval validation; *conditional:* DPO/LoRA.
-<br clear="left">
-
-## Other Tracks
-
-**[ShunyaLink](https://github.com/madhavthesiya/shunyalink)** · [Live demo](https://shunyalink.madhavv.me) &nbsp;<sub>Java · Redis · PostgreSQL · Next.js · Nginx · Individual</sub>  
-Link platform with Redis Hash caching, analytics, JWT/OAuth2 auth, and 3-node load balancing (**90.5 ms → 34.9 ms** p95; **566 req/s**); *security-focused V2 planned*.
-
-**[DAU Programming Club Platform](https://github.com/ProgrammingClub-DAU/website)** · [Live site](https://programmingclubdau.vercel.app) &nbsp;<sub>Java · Spring Boot · PostgreSQL · Next.js · Team lead (6)</sub>  
-Club platform serving **140+ students** with CP analytics and topic recommendations; batched upserts cut Codeforces imports from **5.3 s to 0.39 s**.
-
-**Adamant** &nbsp;<sub>TypeScript · Node.js · PostgreSQL · Docker · GitHub Actions · Team</sub>  
-Self-healing CI agent enforcing a 15-rule diff policy, offline Docker step replay, and SHA-pinned merge gates so fixes pass the exact failing CI step.
-
-**[ThreatLens](https://github.com/Shane07p/ThreatLens)** &nbsp;<sub>Python · GraphRAG · PostgreSQL + pgvector · LangGraph · Team · In development</sub>  
-GraphRAG cyber threat intelligence assistant over MITRE ATT&CK and NVD CVEs; graph ingestion built, retrieval evaluation in progress.
-
-**HFT Trading Engine** &nbsp;<sub>C++20 · Low-latency · Individual · Planned</sub>  
-Planned matching engine, Nasdaq ITCH replay, networking, latency profiling, and exchange simulation.
-
-## Competitive Programming & Stack
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/credentials-dark.svg">
-  <img alt="Codeforces Expert 1709 (Round 1054 rank 251), LeetCode Knight 2041 (Top 1.9%), CodeChef 4-Star 1826, ICPC India 2026 Rank 562 / 4,055 teams" src="assets/credentials-light.svg" width="100%">
-</picture>
-
-**Systems & Low-Latency:** C++17/20 · C11 · Linux · epoll · POSIX sockets · concurrency · CMake  
-**Backend & Storage:** Java · Spring Boot · FastAPI · PostgreSQL · Redis · Nginx  
-**Applied AI & Retrieval:** Python · LangGraph · vLLM · Qdrant · pgvector · hybrid retrieval · GraphRAG  
-**Infra & Web:** Docker · Git · GitHub Actions · k6 · TypeScript · React · Next.js
-
+<details>
+<summary><b>Toolbox</b></summary>
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
-  <img alt="" src="assets/divider-light.svg" width="100%">
-</picture>
+**Systems** C++17, C11, Linux, epoll, POSIX sockets, pthreads, lock-free queues<br>
+**Backend** Java, Spring Boot, FastAPI, PostgreSQL, Redis, Nginx<br>
+**Applied AI** Python, LangGraph, hybrid retrieval (dense + BM25 + RRF), Qdrant, pgvector<br>
+**Tooling** Docker, GitHub Actions, k6, Prometheus, TypeScript, React, Next.js
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/colophon-dark.svg">
-    <img alt="MT" src="assets/colophon-light.svg" width="22">
-  </picture>
-</div>
+</details>
